@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم التفاعلية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="profile">
+                    <div class="img-box">
+                        <img src="https://ui-avatars.com/api/?name=محمد+كرم&background=0481ff&color=fff" alt="صورة الملف الشخصي">
+                    </div>
+                    <h2>محمد كرم</h2>
+                </div>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#" class="nav-item active" data-target="dashboard">
+                            <i class="fas fa-home"></i>
+                            <span>لوحة التحكم</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-target="clients">
+                            <i class="fas fa-user-group"></i>
+                            <span>العملاء</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-target="products">
+                            <i class="fas fa-table"></i>
+                            <span>المنتجات</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-target="charts">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>الرسوم البيانية</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-target="posts">
+                            <i class="fas fa-pen"></i>
+                            <span>المقالات</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-target="favorites">
+                            <i class="fas fa-star"></i>
+                            <span>المفضلة</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-target="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>الإعدادات</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item log-out">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>تسجيل الخروج</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <header class="header">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="ابحث هنا...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- قسم لوحة التحكم -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="section-header">
+                    <h2>نظرة عامة على لوحة التحكم</h2>
+                    <p>مرحبًا بك مرة أخرى، محمد! إليك آخر التحديثات.</p>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>المستخدمون</h3>
+                            <span class="stat-number" data-target="150">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-pen"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>المقالات</h3>
+                            <span class="stat-number" data-target="765">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-table"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>المنتجات</h3>
+                            <span class="stat-number" data-target="34">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>الإيرادات</h3>
+                            <span class="stat-number" data-target="550">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-box">
+                        <h3>المبيعات الشهرية</h3>
+                        <canvas id="sales-chart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <h3>توزيع المستخدمين</h3>
+                        <canvas id="users-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="recent-activities">
+                    <h3>الأنشطة الحديثة</h3>
+                    <div class="activities-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p>مستخدم جديد قد انضم</p>
+                                <span>منذ 10 دقائق</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p>طلب جديد تم وضعه</p>
+                                <span>منذ 30 دقيقة</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p>تم تحديث تقرير المبيعات</p>
+                                <span>منذ ساعة واحدة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم العملاء -->
+            <section id="clients-section" class="content-section">
+                <div class="section-header">
+                    <h2>إدارة العملاء</h2>
+                    <button class="btn btn-primary" id="add-client-btn">
+                        <i class="fas fa-plus"></i> إضافة عميل
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table id="clients-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="name">الاسم <i class="fas fa-sort"></i></th>
+                                <th data-sort="email">البريد الإلكتروني <i class="fas fa-sort"></i></th>
+                                <th data-sort="phone">الهاتف <i class="fas fa-sort"></i></th>
+                                <th data-sort="status">الحالة <i class="fas fa-sort"></i></th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملؤها بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                    <div class="pagination">
+                        <button id="prev-page" class="pagination-btn">السابق</button>
+                        <div class="page-numbers"></div>
+                        <button id="next-page" class="pagination-btn">التالي</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم المنتجات -->
+            <section id="products-section" class="content-section">
+                <div class="section-header">
+                    <h2>إدارة المنتجات</h2>
+                    <button class="btn btn-primary" id="add-product-btn">
+                        <i class="fas fa-plus"></i> إضافة منتج
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table id="products-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="name">اسم المنتج <i class="fas fa-sort"></i></th>
+                                <th data-sort="category">الفئة <i class="fas fa-sort"></i></th>
+                                <th data-sort="price">السعر <i class="fas fa-sort"></i></th>
+                                <th data-sort="stock">المخزون <i class="fas fa-sort"></i></th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملؤها بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                    <div class="pagination">
+                        <button id="prev-page-products" class="pagination-btn">السابق</button>
+                        <div class="page-numbers"></div>
+                        <button id="next-page-products" class="pagination-btn">التالي</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الأقسام الأخرى -->
+            <section id="charts-section" class="content-section">
+                <div class="section-header">
+                    <h2>الرسوم البيانية</h2>
+                    <p>تحليلات ورسوم بيانية مفصلة</p>
+                </div>
+                <div class="placeholder-content">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3>الرسوم البيانية التفصيلية</h3>
+                    <p>هنا سيتم عرض الرسوم البيانية التفصيلية والتحليلات المتقدمة</p>
+                </div>
+            </section>
+
+            <section id="posts-section" class="content-section">
+                <div class="section-header">
+                    <h2>إدارة المقالات</h2>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i> مقال جديد
+                    </button>
+                </div>
+                <div class="placeholder-content">
+                    <i class="fas fa-pen"></i>
+                    <h3>إدارة المقالات</h3>
+                    <p>هنا يمكنك إدارة المقالات والمنشورات</p>
+                </div>
+            </section>
+
+            <section id="favorites-section" class="content-section">
+                <div class="section-header">
+                    <h2>المفضلة</h2>
+                </div>
+                <div class="placeholder-content">
+                    <i class="fas fa-star"></i>
+                    <h3>العناصر المفضلة</h3>
+                    <p>هنا سيتم عرض العناصر التي قمت بوضعها في المفضلة</p>
+                </div>
+            </section>
+
+            <section id="settings-section" class="content-section">
+                <div class="section-header">
+                    <h2>الإعدادات</h2>
+                </div>
+                <div class="placeholder-content">
+                    <i class="fas fa-cog"></i>
+                    <h3>إعدادات الحساب</h3>
+                    <p>هنا يمكنك تعديل إعدادات حسابك وتخصيص التطبيق</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- نموذج إضافة عميل -->
+    <div id="client-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة عميل جديد</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="client-form">
+                    <div class="form-group">
+                        <label for="client-name">الاسم</label>
+                        <input type="text" id="client-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-email">البريد الإلكتروني</label>
+                        <input type="email" id="client-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-phone">الهاتف</label>
+                        <input type="tel" id="client-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-status">الحالة</label>
+                        <select id="client-status" required>
+                            <option value="نشط">نشط</option>
+                            <option value="غير نشط">غير نشط</option>
+                            <option value="معلق">معلق</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary close-modal">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">حفظ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة منتج -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة منتج جديد</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="product-form">
+                    <div class="form-group">
+                        <label for="product-name">اسم المنتج</label>
+                        <input type="text" id="product-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-category">الفئة</label>
+                        <select id="product-category" required>
+                            <option value="إلكترونيات">إلكترونيات</option>
+                            <option value="ملابس">ملابس</option>
+                            <option value="أثاث">أثاث</option>
+                            <option value="كتب">كتب</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">السعر</label>
+                        <input type="number" id="product-price" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-stock">الكمية في المخزون</label>
+                        <input type="number" id="product-stock" min="0" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary close-modal">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">حفظ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
